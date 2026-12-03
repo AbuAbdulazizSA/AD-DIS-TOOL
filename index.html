@@ -1717,8 +1717,8 @@
       </select>
     </div>
     <div class="nt-field">
-      <label for="nt-desc">Description</label>
-      <textarea id="nt-desc" rows="3" placeholder="What is happening, since when, what was already tried…"></textarea>
+      <label for="nt-desc">Short Description</label>
+      <textarea id="nt-desc" rows="3" placeholder="One or two lines: what is happening, since when…"></textarea>
     </div>
   </div>
 
@@ -1782,7 +1782,7 @@
     if(val('ticket'))  lines.push('*Ticket:* '+val('ticket'));
     if(issueText())    lines.push('*Issue:* '+issueText());
     if(el.priority.value) lines.push('*Priority:* '+PRIORITIES[el.priority.value]);
-    if(val('desc'))    lines.push('*Description:* '+val('desc'));
+    if(val('desc'))    lines.push('*Short Description:* '+val('desc'));
     lines.push('', 'Thank you');
     return lines.join('\n');
   }
