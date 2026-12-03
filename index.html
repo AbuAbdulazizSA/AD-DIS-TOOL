@@ -404,6 +404,40 @@
     margin:0;
   }
 
+
+  #view-nt{ --accent:#d9531e; --accent-dim:#fdece5; }
+  @media (prefers-color-scheme: dark){
+    #view-nt:not([data-theme="light"]){ --accent:#ff8a5c; --accent-dim:#3a2219; }
+  }
+  #view-nt[data-theme="dark"], [data-theme="dark"] #view-nt{ --accent:#ff8a5c; --accent-dim:#3a2219; }
+  .app-tile.tile-nt .tile-icon{background:#fdece5;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .app-tile.tile-nt .tile-icon{background:#3a2219;}
+  }
+  :root[data-theme="dark"] .app-tile.tile-nt .tile-icon{background:#3a2219;}
+  .nt-field{margin-bottom:12px;}
+  .nt-field:last-child{margin-bottom:0;}
+  #view-nt select{
+    width:100%;
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:15px;
+    font-family:inherit;
+  }
+  #view-nt input[type=text]{margin:0;}
+  .nt-warn{
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--danger);
+    background:var(--danger-dim);
+    border-radius:10px;
+    padding:8px 12px;
+  }
+  .nt-tip{font-size:12px;color:var(--text-dim);margin-top:6px;line-height:1.5;}
+
   /* ---- home / launcher screen ---- */
   .home-wrap{max-width:520px;margin:40px auto;padding:0 16px;}
   .home-header{text-align:center;margin-bottom:28px;}
@@ -493,6 +527,14 @@
         <span class="tile-text">
           <div class="tile-title">Daily Emails Report</div>
           <div class="tile-desc">Emails received &amp; emails sent — handed over at 12:00 AM</div>
+        </span>
+        <span class="tile-arrow">›</span>
+      </button>
+      <button class="app-tile tile-nt" id="tile-nt">
+        <span class="tile-icon">🎫</span>
+        <span class="tile-text">
+          <div class="tile-title">New Ticket Notification</div>
+          <div class="tile-desc">Message to the customer success team for a new ticket</div>
         </span>
         <span class="tile-arrow">›</span>
       </button>
@@ -1580,10 +1622,230 @@
 </script>
 </div>
 
+<div id="view-nt" style="display:none">
+<button class="back-btn">‹ Back to tools</button>
+<div class="wrap">
+  <header>
+    <h1>🎫 New Ticket Notification</h1>
+    <p>Fill in the ticket details, then copy the message to the customer success group.</p>
+  </header>
+
+  <div class="card">
+    <h2>Greeting &amp; Tag</h2>
+    <div class="nt-field">
+      <label for="nt-greet">Greeting</label>
+      <select id="nt-greet">
+        <option value="auto">Auto (by current time)</option>
+        <option value="Good morning">Good morning</option>
+        <option value="Good afternoon">Good afternoon</option>
+        <option value="Good evening">Good evening</option>
+      </select>
+    </div>
+    <div class="nt-field">
+      <label for="nt-mention">Tag customer success (account owner)</label>
+      <input type="text" id="nt-mention" placeholder="e.g. Ahmed  (several: Ahmed, Sara)" autocomplete="off">
+      <p class="nt-tip">After pasting in WhatsApp, delete the last letter of each @name and pick the person from the suggestions, so it becomes a real tag and they get the notification.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ticket Details</h2>
+    <div class="nt-field">
+      <label for="nt-company">Company</label>
+      <input type="text" id="nt-company" placeholder="e.g. PetroRabigh" autocomplete="off">
+    </div>
+    <div class="nt-field">
+      <label for="nt-ticket">Ticket</label>
+      <input type="text" id="nt-ticket" placeholder="e.g. CMPL:0001133" autocomplete="off">
+    </div>
+    <div class="nt-field">
+      <label for="nt-issue">Issue</label>
+      <select id="nt-issue">
+        <option value="">Select issue…</option>
+        <optgroup label="Signal &amp; Network">
+          <option value="Radio Issue – No Signal Bars showing">No Signal Bars showing</option>
+          <option value="Radio Issue – Network - frequent disconnections">Network – frequent disconnections</option>
+          <option value="Radio Issue – Network - Weak radio coverage">Network – Weak radio coverage</option>
+        </optgroup>
+        <optgroup label="Agnet Mission Application">
+          <option value="Radio Issue – Agnet Mission Application - Unable to log in">Unable to log in</option>
+          <option value="Radio Issue – Agnet Mission Application - &quot;No Service&quot; message is displayed">&quot;No Service&quot; message is displayed</option>
+          <option value="Radio Issue – Agnet Mission Application - Unable to connect to group/multi-group">Unable to connect to group/multi-group</option>
+          <option value="Radio Issue – Agnet Mission Application - Unable to send messages">Unable to send messages</option>
+          <option value="Radio Issue – Agnet Mission Application - Unable to make a video call">Unable to make a video call</option>
+          <option value="Radio Issue – Agnet Mission Application - Unable to make a call 1 on 1">Unable to make a call 1 on 1</option>
+          <option value="Radio Issue – Agnet Mission Application - Unable to stream video">Unable to stream video</option>
+          <option value="Radio Issue – Agnet Mission Application - Unable to join live stream">Unable to join live stream</option>
+          <option value="Radio Issue – Agnet Mission Application - Voice transmission">Voice transmission</option>
+          <option value="Radio Issue – Agnet Mission Application - Hazy or unclear communication">Hazy or unclear communication</option>
+          <option value="Radio Issue – Agnet Mission Application - No notifications received">No notifications received</option>
+          <option value="Radio Issue – Agnet Mission Application - Incorrect map location">Incorrect map location</option>
+        </optgroup>
+        <optgroup label="Operating System">
+          <option value="Radio Issue – Operating System - slow or freezing">slow or freezing</option>
+          <option value="Radio Issue – Operating System - Screen touching automatically">Screen touching automatically</option>
+          <option value="Radio Issue – Operating System - Camera not working">Camera not working</option>
+          <option value="Radio Issue – Operating System - Software updating or downgrading automatically">Software updating or downgrading automatically</option>
+        </optgroup>
+        <optgroup label="Device &amp; Hardware">
+          <option value="Radio Issue – PTT/screen button not working">PTT/screen button not working</option>
+          <option value="Radio Issue – No audio">No audio</option>
+          <option value="Radio Issue – Device not working">Device not working</option>
+          <option value="Radio Issue – Touch screen is not working">Touch screen is not working</option>
+          <option value="Radio Issue – Screen damage">Screen damage</option>
+          <option value="Radio Issue – Battery is not charging">Battery is not charging</option>
+          <option value="Radio Issue – Excessive battery drain">Excessive battery drain</option>
+          <option value="Radio Issue – Device overheating">Device overheating</option>
+          <option value="Radio Issue – Charger or connecter damaged or not working">Charger or connecter damaged or not working</option>
+          <option value="Radio Issue – Microphone is not working">Microphone is not working</option>
+        </optgroup>
+        <optgroup label="Dispatcher">
+          <option value="Dispatcher Issue">Dispatcher Issue</option>
+        </optgroup>
+        <option value="__other">Other (write it yourself)</option>
+      </select>
+      <input type="text" id="nt-issue-other" placeholder="Write the issue" autocomplete="off" style="display:none;margin-top:8px;">
+    </div>
+    <div class="nt-field">
+      <label for="nt-priority">Priority</label>
+      <select id="nt-priority">
+        <option value="">Select priority…</option>
+        <option value="P1">🔴 P1 – Critical</option>
+        <option value="P2">🟠 P2 – High</option>
+        <option value="P3">🟡 P3 – Moderate</option>
+        <option value="P4">🟢 P4 – Low</option>
+      </select>
+    </div>
+    <div class="nt-field">
+      <label for="nt-desc">Description</label>
+      <textarea id="nt-desc" rows="3" placeholder="What is happening, since when, what was already tried…"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Message Preview</h2>
+    <div class="preview-box" id="nt-preview"></div>
+    <div class="nt-warn" id="nt-warn" style="display:none"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="nt-copy">📋 Copy Message</button>
+      <button class="btn btn-secondary" id="nt-share">📤 Share to WhatsApp</button>
+    </div>
+    <div class="actions" style="margin-top:8px;">
+      <button class="btn btn-secondary" id="nt-clear">🗑 Clear form for next ticket</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="nt-toast">Message copied ✓</div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var PRIORITIES = {
+    P1:'🔴 P1 – Critical',
+    P2:'🟠 P2 – High',
+    P3:'🟡 P3 – Moderate',
+    P4:'🟢 P4 – Low'
+  };
+  var el = {
+    greet:$('nt-greet'), mention:$('nt-mention'), company:$('nt-company'),
+    ticket:$('nt-ticket'), issue:$('nt-issue'), issueOther:$('nt-issue-other'), priority:$('nt-priority'),
+    desc:$('nt-desc')
+  };
+  var previewEl = $('nt-preview'), warnEl = $('nt-warn'), toastEl = $('nt-toast');
+
+  // No storage on purpose: every visit starts with an empty form.
+
+  function greeting(){
+    var g = el.greet.value;
+    if(g !== 'auto') return g;
+    var h = new Date().getHours();
+    if(h < 12) return 'Good morning';
+    if(h < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+  function mentions(){
+    return el.mention.value.split(/[,،\n]+/)
+      .map(function(n){ return n.trim().replace(/^@+/,''); })
+      .filter(Boolean)
+      .map(function(n){ return '@'+n; })
+      .join(' ');
+  }
+  function val(k){ return el[k].value.trim(); }
+  function issueText(){ return el.issue.value === '__other' ? el.issueOther.value.trim() : el.issue.value; }
+
+  function buildMessage(){
+    var lines = [greeting()+','];
+    var m = mentions();
+    if(m){ lines.push('', m); }
+    lines.push('', 'A new ticket has been raised.', '');
+    if(val('company')) lines.push('*Company:* '+val('company'));
+    if(val('ticket'))  lines.push('*Ticket:* '+val('ticket'));
+    if(issueText())    lines.push('*Issue:* '+issueText());
+    if(el.priority.value) lines.push('*Priority:* '+PRIORITIES[el.priority.value]);
+    if(val('desc'))    lines.push('*Description:* '+val('desc'));
+    lines.push('', 'Thank you');
+    return lines.join('\n');
+  }
+
+  function renderPreview(){
+    el.issueOther.style.display = (el.issue.value === '__other') ? 'block' : 'none';
+    previewEl.textContent = buildMessage();
+    var missing = [];
+    if(!val('company')) missing.push('Company');
+    if(!val('ticket')) missing.push('Ticket');
+    if(!issueText()) missing.push('Issue');
+    if(!el.priority.value) missing.push('Priority');
+    if(missing.length){
+      warnEl.style.display = 'block';
+      warnEl.textContent = 'Not filled in yet: '+missing.join(', ');
+    } else {
+      warnEl.style.display = 'none';
+    }
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+  }
+
+  Object.keys(el).forEach(function(k){
+    el[k].addEventListener('input', renderPreview);
+    el[k].addEventListener('change', renderPreview);
+  });
+
+  $('nt-copy').addEventListener('click', function(){
+    var text = buildMessage();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('Message copied ✓'); }
+      catch(e){ toast('Copy failed — select text manually'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Message copied ✓'); }, fallback);
+    } else { fallback(); }
+  });
+  $('nt-share').addEventListener('click', function(){
+    window.open('https://wa.me/?text='+encodeURIComponent(buildMessage()), '_blank');
+  });
+  $('nt-clear').addEventListener('click', function(){
+    ['mention','company','ticket','issue','issueOther','priority','desc'].forEach(function(k){ el[k].value = ''; });
+    renderPreview();
+    toast('Form cleared');
+  });
+
+  renderPreview();
+})();
+</script>
+</div>
+
 <script>
 (function(){
   function showView(id){
-    ['home','view-shift','view-smr','view-de'].forEach(function(v){
+    ['home','view-shift','view-smr','view-de','view-nt'].forEach(function(v){
       document.getElementById(v).style.display = (v === id) ? 'block' : 'none';
     });
     window.scrollTo(0,0);
@@ -1591,6 +1853,7 @@
   document.getElementById('tile-shift').addEventListener('click', function(){ showView('view-shift'); });
   document.getElementById('tile-smr').addEventListener('click', function(){ showView('view-smr'); });
   document.getElementById('tile-de').addEventListener('click', function(){ showView('view-de'); });
+  document.getElementById('tile-nt').addEventListener('click', function(){ showView('view-nt'); });
   document.querySelectorAll('.back-btn').forEach(function(b){
     b.addEventListener('click', function(){ showView('home'); });
   });
